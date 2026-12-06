@@ -141,11 +141,11 @@
     @keyframes blink { 50% { border-color: transparent; } }
 
     .cake {
-      position: relative;
-      width: 210px;
-      height: 135px;
-      margin: 0 auto;
-    }
+    position: relative;
+    width: 210px;
+    height: 180px;
+    margin: 0 auto;
+}
     .cake-base {
       position: absolute;
       bottom: 0;
@@ -165,7 +165,7 @@
     }
     .candle {
     position: absolute;
-    bottom: 105px;
+    bottom: 85px;
     left: 96px;
     width: 18px;
     height: 45px;
@@ -181,25 +181,20 @@
 }
     .flame {
     position: absolute;
-    bottom: 145px;
+    bottom: 127px;
     left: 95px;
     width: 20px;
     height: 30px;
-    background: #ffb300;
     background: radial-gradient(
         circle,
         #fff7a1 10%,
         #ffb300 55%,
         #ff4d00 100%
     );
-    border-radius: 50% 50% 50% 50%;
+    border-radius: 50%;
     animation: flame .25s infinite alternate;
     transform-origin: bottom center;
-    z-index: 50;
-    display: block;
-    visibility: visible;
-    opacity: 1;
-    outline: 3px solid blue;
+    z-index: 10;
 }
     .confetti {
       position: fixed;
@@ -446,19 +441,11 @@
       <section class="step w-full" data-step="3">
         
     <div class="cake mb-8">
-       <div class="flame" id="flame"></div><div id="flame" style="
-    position: absolute;
-    bottom: 145px;
-    left: 85px;
-    font-size: 30px;
-    z-index: 9999;
-    display: block !important;
-    visibility: visible !important;
-       ">🔥</div>
-       <div class="candle"></div>
-       <div class="cake-top"></div>
-       <div class="cake-base"></div>
-    </div>
+    <div class="flame" id="flame"></div>
+    <div class="candle"></div>
+    <div class="cake-top"></div>
+    <div class="cake-base"></div>
+</div>
         <p class="mb-6 text-black/90">Click the candle flame to blow it out.</p>
         <button onclick="blowCandle()" class="bg-pink-600 hover:bg-pink-700 text-black px-8 py-4 rounded-full font-bold shadow-xl transition">Blow Candle 🕯️</button>
       </section>
