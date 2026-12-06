@@ -237,11 +237,16 @@
       overflow: hidden;
     }
 
-    .step {
-      width: 100%;
-      max-height: 100%;
-      overflow: hidden;
-    }
+   .step {
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+.step[data-step="4"] {
+    overflow-y: auto;
+    max-height: 100%;
+}
 
     .step.active {
       display: flex;
@@ -399,7 +404,7 @@
   <div class="balloon bg-red-400 right-1/4 bottom-20" style="animation-delay:.5s"></div>
 
   <main class="relative z-10 w-full max-w-3xl">
-    <div class="glass rounded-[2rem] p-6 sm:p-10 text-center min-h-[560px] flex items-center justify-center">
+    <div class="glass rounded-[2rem] p-6 sm:p-10 text-center flex items-center justify-center">
       <section class="step active w-full" data-step="0">
         <p class="uppercase tracking-[.35em] text-sm text-black mb-4">A tiny surprise for you</p>
         <h1 class="font-love text-5xl sm:text-7xl text-black drop-shadow-lg mb-6">Ms Diamond akka aka Sornakka</h1>
@@ -417,7 +422,7 @@
       </section>
 
       <section class="step w-full" data-step="2">
-        <h2 class="font-love text-4xl sm:text-6xl mb-7 text-transform: uppercase;">A Gift For You</h2>
+        <h2 class="font-love text-4xl sm:text-6xl mb-7 uppercase">A Gift For You</h2>
         <p class="mb-10 text-black/90 ">Tap the heartfelt box gently.</p>
         <div class="gift-box" onclick="openGift(this)">
           <div class="gift-lid"></div>
