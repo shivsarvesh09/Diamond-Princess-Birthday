@@ -206,6 +206,190 @@
       25% { transform: translateX(-8px); }
       75% { transform: translateX(8px); }
     }
+
+    /* Compact, viewport-fitted layout */
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+    }
+
+    body {
+      height: 100svh;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: clamp(8px, 1.5vh, 16px) clamp(10px, 2vw, 24px);
+    }
+
+    main {
+      width: min(100%, 900px);
+      max-height: 100%;
+      margin: auto;
+    }
+
+    .glass {
+      width: 100%;
+      height: min(94svh, 760px);
+      min-height: 0;
+      padding: clamp(12px, 2.2vh, 26px) clamp(14px, 3vw, 34px);
+      border-radius: clamp(18px, 3vw, 32px);
+      overflow: hidden;
+    }
+
+    .step {
+      width: 100%;
+      max-height: 100%;
+      overflow: hidden;
+    }
+
+    .step.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.8vh, 9px);
+    }
+
+    .step p {
+      font-size: clamp(0.72rem, 1.55vh, 0.95rem);
+      line-height: 1.42;
+    }
+
+    .step h1,
+    .step h2,
+    .step h3 {
+      line-height: 1.12;
+      margin-top: 0.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .step .font-love {
+      font-size: clamp(1.65rem, 4.2vh, 3.15rem);
+    }
+
+    .step button {
+      padding: 0.65rem 1.25rem;
+      font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+    }
+
+    #heartGame {
+      width: 100%;
+      max-width: 600px;
+      height: clamp(140px, 29vh, 220px);
+      flex: none;
+    }
+
+    #heartGame #catchHeart {
+      font-size: clamp(2rem, 5vh, 3rem);
+      padding: 0.2rem;
+    }
+
+    #heartGame > div {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .gift-box {
+      width: 112px;
+      height: 86px;
+      flex: none;
+      margin: 1.6rem auto 0.8rem;
+    }
+
+    .gift-box::before {
+      width: 21px;
+      height: 86px;
+      left: 45px;
+    }
+
+    .gift-box::after {
+      width: 128px;
+      height: 21px;
+      left: -8px;
+      top: 32px;
+    }
+
+    .gift-lid {
+      width: 130px;
+      height: 29px;
+      top: -27px;
+      left: -9px;
+    }
+
+    #giftMessage {
+      max-width: 620px;
+      margin-top: 0.5rem !important;
+      font-size: clamp(0.78rem, 1.7vh, 1rem);
+      line-height: 1.4;
+    }
+
+    .cake {
+      transform: scale(0.72);
+      transform-origin: center;
+      margin-top: -1.1rem;
+      margin-bottom: -1.2rem !important;
+      flex: none;
+    }
+
+    .step[data-step="4"] {
+      gap: 0.35rem;
+    }
+
+    .step[data-step="4"] > p:first-child {
+      margin: 0;
+      font-size: 0.7rem;
+    }
+
+    .step[data-step="4"] h3 {
+      max-width: 760px;
+      font-size: clamp(1.45rem, 3.8vh, 2.65rem);
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    .step[data-step="4"] > div {
+      width: 100%;
+      max-width: 720px;
+      padding: clamp(9px, 1.5vh, 15px);
+      border-radius: 18px;
+    }
+
+    .step[data-step="4"] > div p {
+      font-size: clamp(0.68rem, 1.35vh, 0.82rem);
+      line-height: 1.38;
+      margin-top: 0 !important;
+      margin-bottom: 0.45rem;
+    }
+
+    .step[data-step="4"] > div p + p {
+      margin-top: 0.45rem !important;
+    }
+
+    .step[data-step="4"] > button {
+      margin-top: 0.25rem !important;
+    }
+
+    @media (max-height: 620px) {
+      .glass {
+        height: 96svh;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      .step.active { gap: 3px; }
+      .step .font-love { font-size: clamp(1.4rem, 3.5vh, 2.4rem); }
+      #heartGame { height: 24vh; }
+      .gift-box { margin-top: 1rem; margin-bottom: 0.4rem; }
+      .cake { transform: scale(0.58); margin-top: -1.8rem; margin-bottom: -1.8rem !important; }
+      .step[data-step="4"] > div p { font-size: 0.66rem; line-height: 1.3; }
+    }
+
+    @media (max-width: 480px) {
+      .glass { padding-left: 12px; padding-right: 12px; }
+      .step[data-step="4"] h3 { font-size: clamp(1.35rem, 4.5vw, 2rem); }
+      .step[data-step="4"] > div p { font-size: 0.68rem; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex items-center justify-center px-4 text-black relative">
