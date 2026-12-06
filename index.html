@@ -171,24 +171,28 @@
       height: 45px;
       background: repeating-linear-gradient(45deg, #fff, #fff 6px, #ff4d94 6px, #ff4d94 12px);
       border-radius: 8px;
+      z-index: 5;
     }
     .flame {
     position: absolute;
-    bottom: 105px;
+    bottom: 146px;
     left: 95px;
     width: 20px;
     height: 30px;
-    background: radial-gradient(circle, #fff7a1 20%, #ffb300 60%, #ff4d00 100%);
+    background: radial-gradient(
+        circle,
+        #fff7a1 20%,
+        #ffb300 60%,
+        #ff4d00 100%
+    );
     border-radius: 50% 50% 50% 50%;
     animation: flame .25s infinite alternate;
     transform-origin: bottom;
-    z-index: 10;
+    z-index: 20;
+    display: block;
+    visibility: visible;
+    opacity: 1;
 }
-    @keyframes flame {
-      from { transform: scale(1) rotate(-3deg); }
-      to { transform: scale(1.15) rotate(3deg); }
-    }
-
     .confetti {
       position: fixed;
       top: -20px;
@@ -433,12 +437,12 @@
 
       <section class="step w-full" data-step="3">
         
-        <div class="cake mb-8">
-    <div class="flame" id="flame"></div>
-    <div class="candle"></div>
-    <div class="cake-top"></div>
-    <div class="cake-base"></div>
-</div>
+    <div class="cake mb-8">
+       <div class="flame" id="flame"></div>
+       <div class="candle"></div>
+       <div class="cake-top"></div>
+       <div class="cake-base"></div>
+    </div>
         <p class="mb-6 text-black/90">Click the candle flame to blow it out.</p>
         <button onclick="blowCandle()" class="bg-pink-600 hover:bg-pink-700 text-black px-8 py-4 rounded-full font-bold shadow-xl transition">Blow Candle 🕯️</button>
       </section>
